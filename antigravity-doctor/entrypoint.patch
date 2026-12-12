@@ -1,0 +1,14 @@
+diff --git a/source/main.py b/source/main.py
+--- a/source/main.py
++++ b/source/main.py
+@@ -1,4 +1,9 @@
+ import sys
+ import os
+-
++
++if __name__ == "__main__" and sys.argv[1:2] == ["--doctor"]:
++    from agy_doctor import main as run_doctor
++
++    raise SystemExit(run_doctor(sys.argv[2:]))
++
+ from patcher.utils.admin import is_admin, run_as_admin
